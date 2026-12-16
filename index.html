@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f97316">
+  <title>Baliqchi Food</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">B</span><span>Baliqchi <b>Food</b><small>Ta'mi yaqin, yetkazish oson</small></span></a>
+    <div class="top-actions"><span id="user-label">Mehmon</span><button id="logout" class="btn btn-light hidden">Chiqish</button></div>
+  </header>
+  <main class="wrap">
+    <section id="auth-view" class="auth-card">
+      <div><p class="eyebrow">BALIQCHI FOOD</p><h1>Yoqimli taomlar — bir necha bosishda</h1><p class="muted">Kirish yoki yangi hisob yaratish uchun telefon raqamingiz va parolingizdan foydalaning.</p></div>
+      <form id="auth-form">
+        <label>Telefon yoki email<input id="auth-email" type="email" placeholder="email@example.com" required></label>
+        <label>Parol<input id="auth-password" type="password" minlength="6" placeholder="Kamida 6 belgi" required></label>
+        <div class="row"><button class="btn" type="submit" id="login-btn">Kirish</button><button class="btn btn-outline" type="button" id="signup-btn">Ro‘yxatdan o‘tish</button></div>
+        <p class="hint">Eslatma: hozirgi SQL loyihangiz Supabase email/parol autentifikatsiyasiga mos. Telefon OTP uchun alohida sozlama kerak.</p>
+      </form>
+    </section>
+    <section id="app-view" class="hidden">
+      <div class="hero"><div><p class="eyebrow">BUGUN NIMA BUYURTMA QILAMIZ?</p><h1>Sevimli taomingiz<br><span>eshigingizgacha.</span></h1><p>Mahalliy restoranlar va mazali taomlar — Baliqchi Food bilan.</p></div><div class="hero-badge">🍔</div></div>
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="food">Taomlar</button>
+        <button class="tab" data-tab="orders">Buyurtmalarim</button>
+        <button class="tab" data-tab="cart">Savat <b id="cart-count">0</b></button>
+        <button class="tab hidden" data-tab="restaurant" id="restaurant-tab">Restoran</button>
+        <button class="tab hidden" data-tab="courier" id="courier-tab">Kuryer</button>
+        <button class="tab hidden" data-tab="admin" id="admin-tab">Admin</button>
+      </nav>
+      <section id="food-panel" class="panel">
+        <div class="section-head"><div><p class="eyebrow">TANLANG</p><h2>Restoranlar</h2></div><button id="refresh" class="btn btn-light">Yangilash</button></div>
+        <div id="restaurants" class="restaurant-grid"><p class="muted">Yuklanmoqda...</p></div>
+        <div class="section-head"><div><p class="eyebrow">MAZALI TAKLIFLAR</p><h2>Taomlar</h2></div></div>
+        <div id="products" class="product-grid"></div>
+      </section>
+      <section id="orders-panel" class="panel hidden"><h2>Buyurtmalarim</h2><div id="my-orders"></div></section>
+      <section id="cart-panel" class="panel hidden"><h2>Savatingiz</h2><div id="cart-items"></div><div class="checkout">
+        <label>Yetkazish manzili<input id="address-label" placeholder="Masalan: Uyim"></label>
+        <label>To‘liq manzil<input id="address-details" placeholder="Tuman, ko‘cha, uy..." required></label>
+        <div class="two"><label>Latitude<input id="address-lat" type="number" step="any" placeholder="40.0000"></label><label>Longitude<input id="address-lng" type="number" step="any" placeholder="70.0000"></label></div>
+        <label>To‘lov usuli<select id="pay-method"><option value="cash">Naqd</option><option value="click">Click (hozircha test yozuvi)</option><option value="payme">Payme (hozircha test yozuvi)</option></select></label>
+        <label>Izoh<input id="order-note" placeholder="Qo‘shimcha izoh (ixtiyoriy)"></label>
+        <button id="place-order" class="btn">Buyurtma berish</button><p class="hint">Click/Payme haqiqiy to‘lovi hali ulanmagan; hozir faqat buyurtma va test payment yozuvi yaratiladi.</p>
+      </div></section>
+      <section id="restaurant-panel" class="panel hidden"><h2>Restoran buyurtmalari</h2><div id="restaurant-orders"></div></section>
+      <section id="courier-panel" class="panel hidden"><div class="section-head"><h2>Kuryer paneli</h2><button id="online-toggle" class="btn btn-outline">Online bo‘lish</button></div><div id="available-deliveries"></div><h3>Mening yetkazmalarim</h3><div id="active-delivery"></div></section>
+      <section id="admin-panel" class="panel hidden"><h2>Admin paneli</h2><p class="muted">Admin huquqi Supabase profiles jadvalidagi role='admin' orqali beriladi.</p><div id="admin-content"></div></section>
+    </section>
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+  <footer>© <span id="year"></span> Baliqchi Food · Yoqimli ishtaha!</footer>
+</body>
+</html>
